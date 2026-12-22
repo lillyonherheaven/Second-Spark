@@ -1,7 +1,0 @@
-node_modules/
-static/second-spark/build/
-coverage/
-.env
-.env.*
-*.log
-*.tsbuildinfo
