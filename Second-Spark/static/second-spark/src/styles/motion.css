@@ -1,0 +1,18 @@
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  [data-motion="true"] .idea-card {
+    transition: translate var(--motion-short) var(--motion-ease), box-shadow var(--motion-short) var(--motion-ease);
+  }
+  [data-motion="true"] .idea-card:hover {
+    translate: 0 var(--lift);
+    box-shadow: var(--elevation-e1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio *, .folio *::before, .folio *::after {
+    animation: none;
+    transition: none;
+    scroll-behavior: auto;
+  }
+}
+

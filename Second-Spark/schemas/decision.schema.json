@@ -1,0 +1,113 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "ideaId",
+    "visibility",
+    "updatedAt",
+    "history"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "const": 1
+    },
+    "ideaId": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^idea-.+$"
+    },
+    "visibility": {
+      "type": "string",
+      "maxLength": 256,
+      "enum": [
+        "visible",
+        "snoozed",
+        "dismissed"
+      ]
+    },
+    "reason": {
+      "type": "string",
+      "maxLength": 256,
+      "enum": [
+        "outdated",
+        "duplicate",
+        "not_priority"
+      ]
+    },
+    "dismissed": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reason"],
+      "properties": {
+        "reason": { "$ref": "#/properties/reason" },
+        "note": { "type": "string", "maxLength": 200 },
+        "at": { "$ref": "#/definitions/timestamp" },
+        "atBlockerResolvedAt": {
+          "anyOf": [{ "$ref": "#/definitions/timestamp" }, { "type": "null" }]
+        }
+      }
+    },
+    "snoozedUntil": {
+      "$ref": "#/definitions/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/definitions/timestamp"
+    },
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "visibility",
+          "accountId",
+          "at"
+        ],
+        "properties": {
+          "visibility": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "visible",
+              "snoozed",
+              "dismissed"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "outdated",
+              "duplicate",
+              "not_priority"
+            ]
+          },
+          "snoozedUntil": {
+            "$ref": "#/definitions/timestamp"
+          },
+          "byAccountId": { "type": "string", "maxLength": 256 },
+          "scoreAtTime": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "note": { "type": "string", "maxLength": 200 },
+          "accountId": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "at": {
+            "$ref": "#/definitions/timestamp"
+          }
+        }
+      },
+      "maxItems": 20
+    }
+  },
+  "definitions": {
+    "timestamp": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):?[0-5][0-9])$"
+    }
+  }
+}

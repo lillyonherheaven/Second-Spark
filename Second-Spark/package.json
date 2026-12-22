@@ -1,0 +1,22 @@
+{
+  "name": "second-spark",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "tokens": "node scripts/build-tokens.mjs",
+    "build:ui": "npm --prefix static/second-spark run build",
+    "verify": "npm run tokens && npm run typecheck && npm test && npm run build:ui"
+  },
+  "dependencies": {
+    "@forge/api": "latest",
+    "@forge/kvs": "latest",
+    "@forge/resolver": "latest"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.4",
+    "ajv": "^8.17.1"
+  }
+}

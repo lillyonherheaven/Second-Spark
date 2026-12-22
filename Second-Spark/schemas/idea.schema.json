@@ -1,0 +1,605 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "id",
+    "jiraKey",
+    "projectKey",
+    "url",
+    "title",
+    "problem",
+    "proposedSolution",
+    "extractionMethod",
+    "tags",
+    "components",
+    "domain",
+    "status",
+    "dormancy",
+    "shelvedAtSource",
+    "blockers",
+    "sourceRefs",
+    "createdAt",
+    "updatedAt",
+    "lastActivityAt"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "enum": [
+        2,
+        3
+      ]
+    },
+    "id": {
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^idea-.+$"
+    },
+    "jiraKey": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "projectKey": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 4096
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 1024
+    },
+    "problem": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "proposedSolution": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "extractionMethod": {
+      "type": "string",
+      "maxLength": 256,
+      "enum": [
+        "section",
+        "heuristic",
+        "summary-only"
+      ]
+    },
+    "resolutionName": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "rejectionNote": {
+      "type": "string",
+      "maxLength": 16384
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "maxItems": 100
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "maxLength": 256
+      },
+      "maxItems": 100
+    },
+    "domain": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "status": {
+      "type": "string",
+      "maxLength": 256,
+      "enum": [
+        "dormant",
+        "revived",
+        "dismissed",
+        "archived"
+      ]
+    },
+    "dormancy": {
+      "type": "string",
+      "maxLength": 256,
+      "enum": [
+        "natural",
+        "marked"
+      ]
+    },
+    "ownerAccountId": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "authorAccountId": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "shelvedAt": {
+      "$ref": "#/definitions/timestamp"
+    },
+    "shelvedAtSource": {
+      "type": "string",
+      "maxLength": 256,
+      "enum": [
+        "changelog",
+        "resolutiondate",
+        "label-changelog",
+        "unknown"
+      ]
+    },
+    "blockers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "ref",
+          "discovery",
+          "statusCategory",
+          "nowState",
+          "thenState",
+          "thenProvenance",
+          "components",
+          "labels"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "ref": {
+            "$ref": "#/definitions/source"
+          },
+          "discovery": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "issue-link",
+              "description-section"
+            ]
+          },
+          "linkType": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "statusName": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "statusCategory": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "new",
+              "indeterminate",
+              "done",
+              "unknown"
+            ]
+          },
+          "nowState": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "resolved",
+              "unresolved",
+              "unknown"
+            ]
+          },
+          "resolvedAt": {
+            "$ref": "#/definitions/timestamp"
+          },
+          "resolvedBy": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "accountId",
+              "displayName"
+            ],
+            "properties": {
+              "accountId": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "displayName": {
+                "type": "string",
+                "maxLength": 256
+              }
+            }
+          },
+          "thenState": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "resolved",
+              "unresolved",
+              "unknown"
+            ]
+          },
+          "thenProvenance": {
+            "type": "string",
+            "maxLength": 256,
+            "enum": [
+              "observed",
+              "reconstructed",
+              "inferred",
+              "unknown"
+            ]
+          },
+          "thenAt": {
+            "$ref": "#/definitions/timestamp"
+          },
+          "components": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "maxItems": 100
+          },
+          "labels": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 256
+            },
+            "maxItems": 100
+          }
+        }
+      },
+      "maxItems": 10
+    },
+    "sourceRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/source"
+      },
+      "maxItems": 100
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluatedAt",
+        "score",
+        "signals",
+        "currentRelated",
+        "confluence"
+      ],
+      "properties": {
+        "evaluatedAt": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "score": {
+          "$ref": "#/definitions/score"
+        },
+        "signals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "schemaVersion",
+              "id",
+              "ideaId",
+              "kind",
+              "sourceRef",
+              "observedAt",
+              "weight",
+              "evidence"
+            ],
+            "properties": {
+              "schemaVersion": {
+                "type": "integer",
+                "const": 1
+              },
+              "id": {
+                "type": "string",
+                "maxLength": 256
+              },
+              "ideaId": {
+                "type": "string",
+                "maxLength": 256,
+                "pattern": "^idea-.+$"
+              },
+              "kind": {
+                "type": "string",
+                "maxLength": 256,
+                "enum": [
+                  "blocker_resolved",
+                  "related_work_created",
+                  "related_page_updated",
+                  "related_work_updated"
+                ]
+              },
+              "sourceRef": {
+                "$ref": "#/definitions/source"
+              },
+              "observedAt": {
+                "$ref": "#/definitions/timestamp"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "evidence": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            }
+          },
+          "maxItems": 20
+        },
+        "currentRelated": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ref",
+              "components",
+              "labels"
+            ],
+            "properties": {
+              "ref": {
+                "$ref": "#/definitions/source"
+              },
+              "components": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 100
+              },
+              "labels": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 256
+                },
+                "maxItems": 100
+              }
+            }
+          },
+          "maxItems": 10
+        },
+        "confluence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "configured",
+            "available",
+            "pages"
+          ],
+          "properties": {
+            "configured": {
+              "type": "boolean"
+            },
+            "available": {
+              "type": "boolean"
+            },
+            "pages": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/source"
+              },
+              "maxItems": 50
+            }
+          }
+        }
+      }
+    },
+    "dismissedAt": {
+      "$ref": "#/definitions/timestamp"
+    },
+    "rejected": { "type": "boolean" },
+    "historyReadable": { "type": "boolean" },
+    "relatedCandidates": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/source" },
+      "maxItems": 10
+    },
+    "demo": {
+      "type": "boolean"
+    },
+    "createdAt": {
+      "$ref": "#/definitions/timestamp"
+    },
+    "updatedAt": {
+      "$ref": "#/definitions/timestamp"
+    },
+    "lastActivityAt": {
+      "$ref": "#/definitions/timestamp"
+    }
+  },
+  "definitions": {
+    "timestamp": {
+      "type": "string",
+      "maxLength": 40,
+      "pattern": "^[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])T(?:[01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](?:\\.[0-9]+)?(?:Z|[+-](?:[01][0-9]|2[0-3]):?[0-5][0-9])$"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "id",
+        "title",
+        "url"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "maxLength": 256,
+          "enum": [
+            "jira",
+            "confluence"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "key": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 1024
+        },
+        "url": {
+          "type": "string",
+          "maxLength": 4096
+        },
+        "createdAt": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "updatedAt": {
+          "$ref": "#/definitions/timestamp"
+        },
+        "keys": {
+          "type": "array", "maxItems": 11, "uniqueItems": true,
+          "items": { "type": "string", "maxLength": 128, "pattern": "^[A-Z][A-Z0-9_]{1,9}-[0-9]+$" }
+        },
+        "excerpt": {
+          "type": "string",
+          "maxLength": 240
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "ideaId",
+        "value",
+        "band",
+        "confidence",
+        "mode",
+        "components",
+        "gates",
+        "pass",
+        "formulaVersion",
+        "generatedAt"
+      ],
+      "properties": {
+        "ideaId": {
+          "type": "string",
+          "maxLength": 256,
+          "pattern": "^idea-.+$"
+        },
+        "value": {
+          "type": "number"
+        },
+        "band": {
+          "type": "string",
+          "maxLength": 256,
+          "enum": [
+            "quiet",
+            "promising",
+            "strong"
+          ]
+        },
+        "confidence": {
+          "type": "number"
+        },
+        "mode": {
+          "type": "string",
+          "maxLength": 256,
+          "enum": [
+            "full",
+            "jira-only"
+          ]
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "value",
+              "weight",
+              "contribution"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 256,
+                "enum": [
+                  "B",
+                  "O",
+                  "M",
+                  "X",
+                  "R"
+                ]
+              },
+              "value": {
+                "type": "number"
+              },
+              "weight": {
+                "type": "number"
+              },
+              "contribution": {
+                "type": "number"
+              }
+            }
+          },
+          "maxItems": 5
+        },
+        "gates": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "G1",
+            "G2",
+            "G3",
+            "G4",
+            "G5"
+          ],
+          "properties": {
+            "G1": {
+              "type": "boolean"
+            },
+            "G2": {
+              "type": "boolean"
+            },
+            "G3": {
+              "type": "boolean"
+            },
+            "G4": {
+              "type": "boolean"
+            },
+            "G5": {
+              "type": "boolean"
+            }
+          }
+        },
+        "pass": {
+          "type": "boolean"
+        },
+        "formulaVersion": {
+          "type": "string",
+          "maxLength": 256,
+          "enum": [
+            "2.0"
+          ]
+        },
+        "generatedAt": {
+          "$ref": "#/definitions/timestamp"
+        }
+      }
+    }
+  }
+}
